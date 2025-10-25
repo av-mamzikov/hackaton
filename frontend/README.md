@@ -1,73 +1,125 @@
-# React + TypeScript + Vite
+# QuestLog Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Фронтенд для веб-сервиса **QuestLog** — «Жизнь как RPG-миссия».
 
-Currently, two official plugins are available:
+## Технологический стек
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 19** - UI библиотека
+- **TypeScript** - типизация
+- **Vite** - сборщик и dev-сервер
+- **React Router** - маршрутизация
+- **TailwindCSS** - стилизация
+- **Lucide React** - иконки
+- **Recharts** - графики и диаграммы
 
-## React Compiler
+## Структура проекта
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/          # Компоненты
+│   ├── ui/             # Базовые UI компоненты
+│   ├── LevelBar.tsx    # Прогресс-бар уровня
+│   ├── StreakChip.tsx  # Отображение streak
+│   ├── QuestCard.tsx   # Карточка квеста
+│   ├── AchievementTile.tsx # Плитка достижения
+│   └── QuestModal.tsx  # Модалка создания/редактирования
+├── pages/              # Страницы
+│   ├── TodayPage.tsx   # Главная страница (квесты на сегодня)
+│   ├── StatsPage.tsx   # Статистика
+│   └── AchievementsPage.tsx # Достижения
+├── lib/                # Утилиты
+│   ├── api.ts          # API клиент
+│   └── utils.ts        # Вспомогательные функции
+├── types/              # TypeScript типы
+│   └── api.ts          # Типы API
+└── App.tsx             # Главный компонент с роутингом
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Запуск проекта
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Установка зависимостей
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
+
+### Запуск dev-сервера
+
+```bash
+npm run dev
+```
+
+Приложение будет доступно по адресу: `http://localhost:5173`
+
+### Сборка для production
+
+```bash
+npm run build
+```
+
+### Предпросмотр production сборки
+
+```bash
+npm run preview
+```
+
+## Особенности реализации
+
+### API Integration
+
+Фронтенд взаимодействует с бэкендом через прокси в Vite:
+- Все запросы к `/api` проксируются на `http://localhost:5175`
+- Используется заголовок `x-device-id` для псевдо-аутентификации
+- Device ID генерируется автоматически и сохраняется в localStorage
+
+### Страницы
+
+1. **Today (/)** - Главная страница
+   - Отображение уровня, XP, Gold и streak
+   - Список активных квестов
+   - Быстрое завершение квестов (1 клик)
+   - Создание и редактирование квестов
+
+2. **Stats (/stats)** - Статистика
+   - График квестов по дням
+   - Распределение по тегам (pie chart)
+   - Распределение по сложности
+   - Общая статистика (XP, Gold, количество квестов)
+
+3. **Achievements (/achievements)** - Достижения
+   - Плитки с достижениями
+   - Визуальное отличие открытых/закрытых
+   - Кнопка переоценки достижений
+
+### Компоненты
+
+- **LevelBar** - Прогресс-бар с уровнем и балансом Gold
+- **StreakChip** - Отображение текущего streak с иконкой огня
+- **QuestCard** - Карточка квеста с чекбоксом, тегами, сроком
+- **AchievementTile** - Плитка достижения с иконкой и описанием
+- **QuestModal** - Модальное окно для создания/редактирования квестов
+
+## Конфигурация
+
+### Vite Config
+
+- Настроен path alias `@` для импортов из `src/`
+- Прокси для API запросов на бэкенд
+- Dev-сервер на порту 5173
+
+### TailwindCSS
+
+- Темная тема по умолчанию
+- Кастомные цвета для RPG-стиля
+- Градиенты для визуальных эффектов
+
+## Требования
+
+- Node.js 20.17.0 или выше (рекомендуется 20.19.0+)
+- npm 10.8.2 или выше
+
+## Примечания
+
+- Приложение использует темную тему в RPG-стиле
+- Все даты форматируются в русской локали
+- Идемпотентность операции завершения квеста обеспечивается на уровне API
