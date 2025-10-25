@@ -18,6 +18,18 @@ public static class QuestEndpoints
         .WithName("GetQuests")
         .WithOpenApi();
 
+        group.MapGet("/{id:guid}", async (HttpContext context, QuestService questService, Guid id) =>
+        {
+            var quest = await questService.GetQuestByIdAsync(id);
+            
+            if (quest == null)
+                return Results.NotFound();
+
+            return Results.Ok(quest);
+        })
+        .WithName("GetQuestById")
+        .WithOpenApi();
+
         group.MapPost("", async (HttpContext context, QuestService questService, CreateQuestDto dto) =>
         {
             var userId = (Guid)context.Items["UserId"]!;

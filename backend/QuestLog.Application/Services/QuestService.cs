@@ -39,7 +39,8 @@ public class QuestService
             Tags = dto.Tags ?? new List<string>(),
             DueDate = dto.DueDate,
             CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
+            UpdatedAt = DateTime.UtcNow,
+            IsDeleted = false
         };
 
         var created = await _questRepository.CreateAsync(quest);
@@ -50,6 +51,12 @@ public class QuestService
     {
         var quests = await _questRepository.GetByUserIdAsync(userId, status, tag);
         return quests.Select(MapToDto).ToList();
+    }
+
+    public async Task<QuestDto?> GetQuestByIdAsync(Guid questId)
+    {
+        var quest = await _questRepository.GetByIdAsync(questId);
+        return quest == null ? null : MapToDto(quest);
     }
 
     public async Task<QuestDto?> UpdateQuestAsync(Guid questId, UpdateQuestDto dto)

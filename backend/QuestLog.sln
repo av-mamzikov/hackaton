@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuestLog.Infrastructure", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuestLog.Api", "QuestLog.Api\QuestLog.Api.csproj", "{262319DB-BE60-44CF-BD9C-9BD5B068B15C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuestLog.Tests", "QuestLog.Tests\QuestLog.Tests.csproj", "{83953C7F-F661-45E2-8AAA-0B9C47ABA448}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,6 +71,18 @@ Global
 		{262319DB-BE60-44CF-BD9C-9BD5B068B15C}.Release|x64.Build.0 = Release|Any CPU
 		{262319DB-BE60-44CF-BD9C-9BD5B068B15C}.Release|x86.ActiveCfg = Release|Any CPU
 		{262319DB-BE60-44CF-BD9C-9BD5B068B15C}.Release|x86.Build.0 = Release|Any CPU
+		{83953C7F-F661-45E2-8AAA-0B9C47ABA448}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{83953C7F-F661-45E2-8AAA-0B9C47ABA448}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{83953C7F-F661-45E2-8AAA-0B9C47ABA448}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{83953C7F-F661-45E2-8AAA-0B9C47ABA448}.Debug|x64.Build.0 = Debug|Any CPU
+		{83953C7F-F661-45E2-8AAA-0B9C47ABA448}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{83953C7F-F661-45E2-8AAA-0B9C47ABA448}.Debug|x86.Build.0 = Debug|Any CPU
+		{83953C7F-F661-45E2-8AAA-0B9C47ABA448}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{83953C7F-F661-45E2-8AAA-0B9C47ABA448}.Release|Any CPU.Build.0 = Release|Any CPU
+		{83953C7F-F661-45E2-8AAA-0B9C47ABA448}.Release|x64.ActiveCfg = Release|Any CPU
+		{83953C7F-F661-45E2-8AAA-0B9C47ABA448}.Release|x64.Build.0 = Release|Any CPU
+		{83953C7F-F661-45E2-8AAA-0B9C47ABA448}.Release|x86.ActiveCfg = Release|Any CPU
+		{83953C7F-F661-45E2-8AAA-0B9C47ABA448}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,6 +1,88 @@
-@QuestLog.Api_HostAddress = http://localhost:5175
+@hostname = localhost
+@port = 5175
+@baseUrl = http://{{hostname}}:{{port}}
+@contentType = application/json
 
-GET {{QuestLog.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Authentication & Variables
+# Replace with your values
+@authToken = your_jwt_token_here
+@deviceId = your_unique_device_id
+@questId = 2f3fccb1-ded2-43b3-b8f1-29ca63b07a8a
+
+### User Profile
+# Get current user profile
+GET {{baseUrl}}/api/me
+Authorization: Bearer {{authToken}}
+x-device-id: {{deviceId}}
+Content-Type: {{contentType}}
+
+### Quests
+# Get all quests (with optional filters)
+GET {{baseUrl}}/api/quests?status=InProgress&tag=api
+Authorization: Bearer {{authToken}}
+x-device-id: {{deviceId}}
+Content-Type: {{contentType}}
+
+### Create a new quest
+POST {{baseUrl}}/api/quests
+Authorization: Bearer {{authToken}}
+x-device-id: {{deviceId}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Complete API Documentation",
+  "description": "Document all API endpoints with examples",
+  "status": "inProgress",
+  "weight": 3,
+  "tags": ["documentation", "api"],
+  "dueDate": "2023-12-31T23:59:59Z"
+}
+
+### Update a quest
+PATCH {{baseUrl}}/api/quests/{{questId}}
+Authorization: Bearer {{authToken}}
+x-device-id: {{deviceId}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Updated Quest Title edited",
+  "description": "Updated description",
+  "status": "InProgress",
+  "weight": 5
+}
+
+### Complete a quest
+POST {{baseUrl}}/api/quests/{{questId}}/complete
+Authorization: Bearer {{authToken}}
+x-device-id: {{deviceId}}
+Content-Type: {{contentType}}
+
+### Delete a quest
+DELETE {{baseUrl}}/api/quests/{{questId}}
+Authorization: Bearer {{authToken}}
+x-device-id: {{deviceId}}
+
+### Get quest by ID
+GET {{baseUrl}}/api/quests/{{questId}}
+Authorization: Bearer {{authToken}}
+x-device-id: {{deviceId}}
+
+### Get all achievements
+GET {{baseUrl}}/api/achievements
+Authorization: Bearer {{authToken}}
+x-device-id: {{deviceId}}
+Content-Type: {{contentType}}
+
+### Recheck and unlock achievements
+POST {{baseUrl}}/api/achievements/recheck
+Authorization: Bearer {{authToken}}
+x-device-id: {{deviceId}}
+Content-Type: {{contentType}}
+
+### Get statistics summary
+GET {{baseUrl}}/api/stats/summary?from=2023-01-01&to=2023-12-31
+Authorization: Bearer {{authToken}}
+x-device-id: {{deviceId}}
+Content-Type: {{contentType}}
 
 ###

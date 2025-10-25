@@ -46,7 +46,7 @@ export function QuestModal({ quest, onClose, onSave }: QuestModalProps) {
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-      <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-slate-900">
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>{quest ? 'Редактировать квест' : 'Создать квест'}</CardTitle>
           <Button size="icon" variant="ghost" onClick={onClose}>
@@ -81,14 +81,14 @@ export function QuestModal({ quest, onClose, onSave }: QuestModalProps) {
                 <select
                   value={weight}
                   onChange={(e) => setWeight(Number(e.target.value) as QuestWeight)}
-                  className="flex h-10 w-full rounded-md border border-border bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="flex h-10 w-full rounded-md border border-border bg-slate-800 text-white px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   required
                 >
-                  <option value={1}>Trivial (10 XP)</option>
-                  <option value={2}>Easy (20 XP)</option>
-                  <option value={3}>Medium (30 XP)</option>
-                  <option value={5}>Hard (50 XP)</option>
-                  <option value={8}>Epic (80 XP)</option>
+                  <option value={1} className="bg-slate-800 text-white">Trivial (10 XP)</option>
+                  <option value={2} className="bg-slate-800 text-white">Easy (20 XP)</option>
+                  <option value={3} className="bg-slate-800 text-white">Medium (30 XP)</option>
+                  <option value={5} className="bg-slate-800 text-white">Hard (50 XP)</option>
+                  <option value={8} className="bg-slate-800 text-white">Epic (80 XP)</option>
                 </select>
               </div>
 
@@ -97,11 +97,11 @@ export function QuestModal({ quest, onClose, onSave }: QuestModalProps) {
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as QuestStatus)}
-                  className="flex h-10 w-full rounded-md border border-border bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="flex h-10 w-full rounded-md border border-border bg-slate-800 text-white px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
-                  <option value="planned">Запланирован</option>
-                  <option value="in_progress">В процессе</option>
-                  <option value="done">Выполнен</option>
+                  <option value="planned" className="bg-slate-800 text-white">Запланирован</option>
+                  <option value="in_progress" className="bg-slate-800 text-white">В процессе</option>
+                  <option value="done" className="bg-slate-800 text-white">Выполнен</option>
                 </select>
               </div>
             </div>
@@ -117,7 +117,12 @@ export function QuestModal({ quest, onClose, onSave }: QuestModalProps) {
 
             <div>
               <label className="block text-sm font-medium mb-2">Срок выполнения</label>
-              <Input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+              <Input 
+                type="date" 
+                value={dueDate} 
+                onChange={(e) => setDueDate(e.target.value)}
+                className="bg-slate-800 text-white [color-scheme:dark]"
+              />
             </div>
 
             <div className="flex gap-3 justify-end pt-4">

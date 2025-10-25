@@ -21,23 +21,23 @@ public class QuestRepository : IQuestRepository
 
     public async Task<List<Quest>> GetByUserIdAsync(Guid userId, string? status = null, string? tag = null)
     {
-        var query = _context.Quests.Where(q => q.UserId == userId);
+        var query = _context.Quests.Where(q => q.UserId == userId && !q.IsDeleted);
 
         if (!string.IsNullOrEmpty(status) && status != "all")
         {
-            if (Enum.TryParse<QuestStatus>(status, true, out var statusEnum))
-            {
-                query = query.Where(q => q.Status == statusEnum);
-            }
+            var statusEnum = Enum.Parse<QuestStatus>(status, true);
+            query = query.Where(q => q.Status == statusEnum);
         }
 
+        var quests = await query.OrderByDescending(q => q.CreatedAt).ToListAsync();
+
+        // Filter by tag in memory since EF Core SQLite can't translate List<string>.Contains()
         if (!string.IsNullOrEmpty(tag))
         {
-            // Note: This is a simple implementation. For production, consider full-text search
-            query = query.Where(q => q.Tags.Contains(tag));
+            quests = quests.Where(q => q.Tags.Contains(tag)).ToList();
         }
 
-        return await query.OrderByDescending(q => q.CreatedAt).ToListAsync();
+        return quests;
     }
 
     public async Task<Quest> CreateAsync(Quest quest)
