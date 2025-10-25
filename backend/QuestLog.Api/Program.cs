@@ -1,41 +1,69 @@
+using Microsoft.EntityFrameworkCore;
+using QuestLog.Api.Endpoints;
+using QuestLog.Api.Middleware;
+using QuestLog.Application.Interfaces;
+using QuestLog.Application.Services;
+using QuestLog.Infrastructure.Data;
+using QuestLog.Infrastructure.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+// Add services to the container
 builder.Services.AddOpenApi();
+
+// Configure CORS
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
+// Configure SQLite
+var dbPath = Path.Combine(builder.Environment.ContentRootPath, "questlog.db");
+builder.Services.AddDbContext<QuestLogDbContext>(options =>
+    options.UseSqlite($"Data Source={dbPath}"));
+
+// Register repositories
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IQuestRepository, QuestRepository>();
+builder.Services.AddScoped<IAchievementRepository, AchievementRepository>();
+
+// Register services
+builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<QuestService>();
+builder.Services.AddScoped<StatsService>();
+builder.Services.AddScoped<RewardService>();
+builder.Services.AddScoped<StreakService>();
+builder.Services.AddScoped<AchievementService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Apply migrations and ensure database is created
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<QuestLogDbContext>();
+    dbContext.Database.EnsureCreated();
+}
+
+// Configure the HTTP request pipeline
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+app.UseCors();
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+// Use device authentication middleware
+app.UseDeviceAuth();
 
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+// Map endpoints
+app.MapUserEndpoints();
+app.MapQuestEndpoints();
+app.MapStatsEndpoints();
+app.MapAchievementEndpoints();
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
